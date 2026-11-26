@@ -280,6 +280,16 @@ describe('correctionRange', () => {
     });
     expect(correctionRange(data, 'current', now)?.max).toBe('2025-03-04');
   });
+
+  it('lets the start move past a predicted end, up to today', () => {
+    const data = cycle({
+      recentPeriods: [
+        { id: 'current', startDate: '2025-03-01', endDate: '2025-03-05', endDateSource: 'inferred' },
+      ],
+      editablePeriodId: 'current',
+    });
+    expect(correctionRange(data, 'current', now)?.max).toBe('2025-03-12');
+  });
 });
 
 describe('assumed period days', () => {

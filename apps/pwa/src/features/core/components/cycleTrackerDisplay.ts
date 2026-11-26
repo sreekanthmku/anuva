@@ -415,9 +415,12 @@ export function correctionRange(
       )
     : addDaysISO(todayISO(now), -365);
 
-  // A closed period cannot start after it ended.
-  const latest = period.endDate ?? todayISO(now);
-  return { min: earliest, max: latest > todayISO(now) ? todayISO(now) : latest };
+  // A period she closed herself cannot start after the end she gave. A predicted
+  // end is only our guess and moves with the start, so it is no limit: holding
+  // to it kept her from moving a wrongly logged start more than a few days later.
+  const today = todayISO(now);
+  const latest = period.endDate != null && period.endDateSource !== 'inferred' ? period.endDate : today;
+  return { min: earliest, max: latest > today ? today : latest };
 }
 
 /** True when this period's end date is our assumption rather than her answer. */
