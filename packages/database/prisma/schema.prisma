@@ -36,6 +36,11 @@ model User {
   /// signed up while ALPHA_TESTING_ENABLED was off. Kept through erasure: it names the invite, not
   /// her, and is what the per-code sign-up counts are made of.
   alphaCode           String?
+  /// Reminders to start or finish the detailed assessment: when the last one went out, and how many
+  /// have gone out since she last touched it. A save after `detailedReminderSentAt` restarts the
+  /// sequence, so the count is read as zero then. See apps/api/src/detailedAssessmentReminders.ts.
+  detailedReminderSentAt DateTime?
+  detailedReminderCount  Int       @default(0)
   createdAt           DateTime  @default(now())
   updatedAt           DateTime  @updatedAt
 

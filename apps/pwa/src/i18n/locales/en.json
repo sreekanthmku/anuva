@@ -343,7 +343,19 @@
       "irritability": "Exhale. Let the tension out."
     },
     "askAnonymously": "Ask a specialist, anonymously",
-    "askQuestion": "Ask a question"
+    "askQuestion": "Ask a question",
+    "detailed": {
+      "minutes": "About 8 minutes",
+      "benefitPlan": "A care plan shaped around you",
+      "benefitSpecialists": "Your specialists see the full picture before you meet",
+      "benefitAnu": "Sharper, more personal answers from ANU",
+      "progressTitle": "You’re {{percent}}% of the way there",
+      "questionsLeft_one": "{{count}} question left",
+      "questionsLeft_other": "{{count}} questions left",
+      "readyToSubmit": "All answered — just review and submit",
+      "saved": "Your answers are saved as you go. Pick up right where you left off.",
+      "ringLabel": "Detailed assessment {{percent}}% complete"
+    }
   },
   "chat": {
     "backToHome": "Back to home",

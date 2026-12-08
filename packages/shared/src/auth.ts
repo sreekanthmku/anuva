@@ -130,6 +130,12 @@ export const authUserSchema = z.object({
   email: z.string().email().nullable(),
   onboardingCompleted: z.boolean(),
   detailedAssessmentStatus: z.enum(['not_started', 'in_progress', 'completed']),
+  /**
+   * How many of the detailed assessment's required questions hold an answer, for the progress shown
+   * on Home. Out of `detailedAssessmentRequiredKeys.length`. Defaulted for a user cached before this
+   * field existed.
+   */
+  detailedAssessmentAnswered: z.number().int().min(0).default(0),
   subscriptionPlan: subscriptionPlanSchema.nullable(),
   subscriptionStatus: subscriptionStatusSchema.nullable(),
   subscriptionStartedAt: z.string().datetime().nullable(),

@@ -36,6 +36,7 @@ import { MedicationDueCard } from './medication/MedicationDueCard';
 import { NoteForDoctorBar } from './notes/NoteForDoctorBar';
 import { PeriodFlowSheet } from './components/PeriodFlowSheet';
 import { Report14ReadySheet } from './components/Report14ReadySheet';
+import { DetailedAssessmentCard } from './components/DetailedAssessmentCard';
 import {
   dismissReport14Guide,
   isReport14GuideDismissed,
@@ -551,6 +552,17 @@ export default function AnuDashboardRoute() {
         )}
       </section>
 
+      {/* Second on Home, straight after her score: until it is done, nothing she can do here matters more. */}
+      {!detailedCompleted && (
+        <section className="px-3 pt-3">
+          <DetailedAssessmentCard
+            status={detailedStatus === 'in_progress' ? 'in_progress' : 'not_started'}
+            answered={user?.detailedAssessmentAnswered ?? 0}
+            onOpen={() => navigate('/detailed-assessment')}
+          />
+        </section>
+      )}
+
       {anuCard.card && (
         <section className="px-3 pt-3">
           <article className="rounded-[20px] bg-secondary-container px-[18px] py-4">
@@ -757,41 +769,7 @@ export default function AnuDashboardRoute() {
         </button>
       </section>
 
-      {!detailedCompleted && (
-        <section className="px-3 pt-3">
-          <article className="overflow-hidden rounded-[20px] bg-primary px-[18px] py-5">
-            <Eyebrow tone="cream">{t('home.nextStepRequired')}</Eyebrow>
-
-            <p
-              className="max-w-[20ch] text-[22px] leading-[1.25] text-on-primary"
-              style={{ fontFamily: SERIF, fontWeight: 500 }}
-            >
-              {t('home.goDeeper')}
-            </p>
-
-            <p
-              className="mt-3 max-w-[34ch] text-[13.5px] leading-[1.55]"
-              style={{ color: '#E7D7E0', fontFamily: '"Mulish", sans-serif' }}
-            >
-              {t('home.goDeeperBody')}
-            </p>
-
-            <button
-              type="button"
-              onClick={() => navigate('/detailed-assessment')}
-              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-[15px] font-semibold text-on-secondary transition-opacity active:opacity-90"
-              style={{ fontFamily: '"Mulish", sans-serif' }}
-            >
-              {detailedStatus === 'in_progress'
-                ? t('home.resumeDetailed')
-                : t('home.startDetailed')}
-              <span aria-hidden="true">→</span>
-            </button>
-          </article>
-        </section>
-      )}
-
-      {/* Always shown, right below the detailed-assessment card (or in its place once that is done). */}
+      {/* Always shown. */}
       <section className="px-3 pt-3">
         <button
           type="button"

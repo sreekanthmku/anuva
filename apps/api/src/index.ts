@@ -141,6 +141,7 @@ import {
   detailedAssessmentStateResponseSchema,
   detailedAssessmentQuestionKeys,
   findMissingDetailedAnswers,
+  detailedAssessmentRequiredKeys,
   detailedSectionsForLenses,
   doctorDetailedAssessmentResponseSchema,
   anuChatBodySchema,
@@ -316,6 +317,7 @@ import { startFamilyJobs } from './family/jobs.js';
 import { initialReminderSentFor, startConsultationReminderJob } from './consultationReminders.js';
 import { isTrackingDate, trackingTime, TRACKING_DAY_TEXT } from './trackingDay.js';
 import { startMissedTrackingJob } from './missedTracking.js';
+import { startDetailedAssessmentReminderJob } from './detailedAssessmentReminders.js';
 import { startPeriodReportJobs } from './periodReport/jobs.js';
 import { AdminError } from './admin/errors.js';
 import {
@@ -753,6 +755,8 @@ type UserWithSubscription = {
   } | null;
   detailedAssessment: {
     status: 'in_progress' | 'completed';
+    /** Keys only — enough to count progress without loading values (a signature is a PNG). */
+    answers?: { questionKey: string }[];
   } | null;
   /** Her open agreement to the current health-data consent, if any (healthDataConsentInclude). */
   consentRecords: { id: string }[];
@@ -820,6 +824,9 @@ function serializeUser(user: {
     email: user.email,
     onboardingCompleted: user.onboardingCompleted,
     detailedAssessmentStatus: user.detailedAssessment?.status ?? 'not_started',
+    detailedAssessmentAnswered: (user.detailedAssessment?.answers ?? []).filter((answer) =>
+      DETAILED_REQUIRED_KEYS.has(answer.questionKey),
+    ).length,
     subscriptionPlan: user.subscription?.plan ?? null,
     subscriptionStatus: user.subscription?.status ?? null,
     subscriptionStartedAt: user.subscription?.startedAt.toISOString() ?? null,
@@ -846,6 +853,9 @@ function assertHealthDataConsent(user: Pick<UserWithSubscription, 'consentRecord
   }
 }
 
+/** An answer is stored only while it is non-empty, so a stored required key is an answered one. */
+const DETAILED_REQUIRED_KEYS = new Set(detailedAssessmentRequiredKeys);
+
 async function loadUserWithSubscription(userId: string): Promise<UserWithSubscription> {
   const user = await prisma.user.findUnique({
     where: { id: userId },
@@ -862,6 +872,7 @@ async function loadUserWithSubscription(userId: string): Promise<UserWithSubscri
       detailedAssessment: {
         select: {
           status: true,
+          answers: { select: { questionKey: true } },
         },
       },
       consentRecords: healthDataConsentInclude,
@@ -6078,7 +6089,9 @@ async function upsertDetailedAnswers(userId: string, answers: { questionKey: str
   const assessment = await prisma.detailedAssessment.upsert({
     where: { userId },
     create: { userId },
-    update: {},
+    // Touched on every save, even one that changes no answer: `updatedAt` is when she was last in
+    // the assessment, and the reminders to finish it count from there.
+    update: { updatedAt: new Date() },
     select: { id: true },
   });
 
@@ -7340,6 +7353,7 @@ async function startServer() {
   startMedicationReminderJob();
   startConsultationReminderJob();
   startMissedTrackingJob();
+  startDetailedAssessmentReminderJob();
   startPeriodReportJobs();
   startSupportRetentionJob();
   startPrivacyRetentionJobs();

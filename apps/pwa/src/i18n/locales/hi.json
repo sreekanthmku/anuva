@@ -343,7 +343,19 @@
       "irritability": "साँस छोड़िए। तनाव निकल जाने दीजिए।"
     },
     "askAnonymously": "किसी विशेषज्ञ से गुमनाम रूप से पूछें",
-    "askQuestion": "सवाल पूछें"
+    "askQuestion": "सवाल पूछें",
+    "detailed": {
+      "minutes": "लगभग 8 मिनट",
+      "benefitPlan": "आपके लिए बना केयर प्लान",
+      "benefitSpecialists": "मिलने से पहले आपके विशेषज्ञ पूरी तस्वीर देख लेते हैं",
+      "benefitAnu": "ANU से ज़्यादा सटीक और व्यक्तिगत जवाब",
+      "progressTitle": "आप {{percent}}% पूरा कर चुकी हैं",
+      "questionsLeft_one": "{{count}} सवाल बाकी",
+      "questionsLeft_other": "{{count}} सवाल बाकी",
+      "readyToSubmit": "सब जवाब दे दिए — बस देखें और जमा करें",
+      "saved": "आपके जवाब साथ-साथ सेव होते जाते हैं। जहाँ छोड़ा था, वहीं से शुरू करें।",
+      "ringLabel": "विस्तृत मूल्यांकन {{percent}}% पूरा"
+    }
   },
   "chat": {
     "backToHome": "होम पर वापस",

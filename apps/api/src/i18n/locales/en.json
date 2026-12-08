@@ -1718,6 +1718,20 @@
       "monthlyReadyBody": "See how last month went, and download it as a PDF from your summary.",
       "monthlyReminderTitle": "Not enough check-ins for last month’s report",
       "monthlyReminderBody": "A monthly report needs at least 15 days logged. Keep checking in and this month’s will be ready."
+    },
+    "detailedAssessment": {
+      "start": {
+        "title": "Your detailed assessment is waiting",
+        "body": "It takes about 8 minutes and helps ANU personalise your care. Tap to start.",
+        "laterTitle": "Still time for your detailed assessment",
+        "laterBody": "A few minutes of questions gives your care team the full picture. Start whenever you’re ready."
+      },
+      "resume": {
+        "title_one": "Just {{count}} question left",
+        "title_other": "{{count}} questions left in your assessment",
+        "body": "Pick up right where you left off — your answers are saved.",
+        "almostBody": "You’re nearly done. Finish now so your care team sees the full picture."
+      }
     }
   },
   "patient": {
