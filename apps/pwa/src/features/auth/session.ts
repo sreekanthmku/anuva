@@ -1,4 +1,6 @@
 import type {
+  GuideKey,
+  MarkGuideSeenBody,
   ActivateOneDaySubscriptionResponse,
   AuthSessionResponse,
   AuthUser,
@@ -57,6 +59,15 @@ export async function grantHealthDataConsent(version: string): Promise<AuthUser>
 export async function completeOnboarding(): Promise<AuthUser> {
   return apiFetch<AuthUser>('/api/onboarding/complete', {
     method: 'POST',
+  });
+}
+
+/** She has seen one part of the in-app guide. Only the first call for a key records. */
+export async function markGuideSeen(key: GuideKey): Promise<AuthUser> {
+  const body: MarkGuideSeenBody = { key };
+  return apiFetch<AuthUser>('/api/guide/seen', {
+    method: 'POST',
+    body: JSON.stringify(body),
   });
 }
 

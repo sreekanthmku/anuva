@@ -41,6 +41,9 @@ model User {
   /// sequence, so the count is read as zero then. See apps/api/src/detailedAssessmentReminders.ts.
   detailedReminderSentAt DateTime?
   detailedReminderCount  Int       @default(0)
+  /// In-app guide keys she has seen or dismissed: the Home tour, the first-steps checklist, the
+  /// one-time tip on each screen. Listed in packages/shared/src/guide.ts.
+  guideSeen              String[]  @default([])
   createdAt           DateTime  @default(now())
   updatedAt           DateTime  @updatedAt
 

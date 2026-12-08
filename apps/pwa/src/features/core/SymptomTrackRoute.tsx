@@ -21,6 +21,7 @@ import { useMoodLog } from './hooks/useMoodLog';
 import { useSleepLog } from './hooks/useSleepLog';
 import { useJointLog } from './hooks/useJointLog';
 import { isSameLocalDay, localYmd, yesterdayAt, type TrackingDay } from './hooks/trackingDay';
+import { FirstVisitTip } from '../guide/FirstVisitTip';
 
 // Mood (L1-003) + sleep (L1-001) keep the emoji scale + extras via these sheets.
 const EMOJI_TRACKERS = new Set(['L1-001', 'L1-003']);
@@ -525,6 +526,8 @@ export default function SymptomTrackRoute() {
           </div>
         </div>
       </header>
+
+      <FirstVisitTip tip="tip-track" />
 
       <div className="flex flex-col gap-3 px-3 pb-[22px] pt-[18px]" aria-busy={loading || undefined}>
         {error && (

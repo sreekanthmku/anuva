@@ -18,6 +18,7 @@ const menuRows: { key: string; to?: string }[] = [
   { key: 'reminders', to: '/profile/reminders' },
   { key: 'privacy', to: '/privacy' },
   { key: 'subscription' },
+  { key: 'tour', to: '/home?tour=1' },
   { key: 'help', to: '/help' },
 ];
 

@@ -34,6 +34,7 @@ import {
   periodHeadline,
   periodNoun,
 } from './summaryDates';
+import { FirstVisitTip } from '../guide/FirstVisitTip';
 
 /**
  * A stat card's line colour matches the ring the metric taps through to, so the
@@ -925,6 +926,8 @@ export default function WeeklyReportRoute() {
           />
         </div>
       </header>
+
+      <FirstVisitTip tip="tip-report" />
 
       {loading && <ReportSkeleton />}
 

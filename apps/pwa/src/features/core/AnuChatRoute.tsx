@@ -20,6 +20,7 @@ import { AnuAiNotice, hasSeenAnuAiNotice, markAnuAiNoticeSeen } from './componen
 import { BottomNav } from './components/BottomNav';
 import { useAuth } from '../auth/auth-context';
 import { remainingDelay, replyDelay, wait } from './chatPacing';
+import { FirstVisitTip } from '../guide/FirstVisitTip';
 
 type ChatMessage = {
   from: 'anu' | 'user';
@@ -410,6 +411,8 @@ export default function AnuChatRoute() {
           <span style={{ fontFamily: '"Mulish", sans-serif' }}>{t('chat.encrypted')}</span>
         </section>
       </header>
+
+      <FirstVisitTip tip="tip-chat" className="shrink-0 px-3 pt-3" />
 
       <section
         ref={messageListRef}

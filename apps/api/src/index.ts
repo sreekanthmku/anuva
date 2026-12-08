@@ -142,6 +142,8 @@ import {
   detailedAssessmentQuestionKeys,
   findMissingDetailedAnswers,
   detailedAssessmentRequiredKeys,
+  guideKeys,
+  markGuideSeenBodySchema,
   detailedSectionsForLenses,
   doctorDetailedAssessmentResponseSchema,
   anuChatBodySchema,
@@ -758,6 +760,10 @@ type UserWithSubscription = {
     /** Keys only — enough to count progress without loading values (a signature is a PNG). */
     answers?: { questionKey: string }[];
   } | null;
+  /** In-app guide keys she has seen (see @anuva/shared guide.ts). */
+  guideSeen?: string[];
+  /** For the first-steps checklist: days she engaged with, and messages she sent ANU. */
+  _count?: { nudgeDailyStates: number; anuChatTurns: number };
   /** Her open agreement to the current health-data consent, if any (healthDataConsentInclude). */
   consentRecords: { id: string }[];
 };
@@ -814,6 +820,8 @@ function serializeUser(user: {
   subscription: UserWithSubscription['subscription'];
   detailedAssessment: UserWithSubscription['detailedAssessment'];
   consentRecords: UserWithSubscription['consentRecords'];
+  guideSeen?: UserWithSubscription['guideSeen'];
+  _count?: UserWithSubscription['_count'];
 }): AuthUser {
   const access = getSubscriptionAccessState(user.subscription ?? null);
 
@@ -827,6 +835,11 @@ function serializeUser(user: {
     detailedAssessmentAnswered: (user.detailedAssessment?.answers ?? []).filter((answer) =>
       DETAILED_REQUIRED_KEYS.has(answer.questionKey),
     ).length,
+    guideSeen: (user.guideSeen ?? []).filter((key) => GUIDE_KEYS.has(key)),
+    firstSteps: {
+      checkedIn: (user._count?.nudgeDailyStates ?? 0) > 0,
+      chattedWithAnu: (user._count?.anuChatTurns ?? 0) > 0,
+    },
     subscriptionPlan: user.subscription?.plan ?? null,
     subscriptionStatus: user.subscription?.status ?? null,
     subscriptionStartedAt: user.subscription?.startedAt.toISOString() ?? null,
@@ -855,6 +868,8 @@ function assertHealthDataConsent(user: Pick<UserWithSubscription, 'consentRecord
 
 /** An answer is stored only while it is non-empty, so a stored required key is an answered one. */
 const DETAILED_REQUIRED_KEYS = new Set(detailedAssessmentRequiredKeys);
+/** Keys a client may hold; anything else in the column (a key since retired) is not sent. */
+const GUIDE_KEYS = new Set<string>(guideKeys);
 
 async function loadUserWithSubscription(userId: string): Promise<UserWithSubscription> {
   const user = await prisma.user.findUnique({
@@ -876,6 +891,13 @@ async function loadUserWithSubscription(userId: string): Promise<UserWithSubscri
         },
       },
       consentRecords: healthDataConsentInclude,
+      // Counts, not rows: the checklist only asks whether there is at least one.
+      _count: {
+        select: {
+          nudgeDailyStates: { where: { lastEngagedAt: { not: null } } },
+          anuChatTurns: true,
+        },
+      },
     },
   });
 
@@ -4338,6 +4360,22 @@ app.post('/onboarding/complete', async (req, res, next) => {
 // She has opened her 14-day report, so Home stops guiding her to it. Only the first opening is
 // recorded: `updateMany` on a null column makes a second call (another tab, a retry) a no-op.
 // Lives here rather than in the report14 module, which reads and never writes.
+// She has seen one part of the in-app guide (the Home tour, a screen tip) or hidden the first-steps
+// checklist. Appended once: the `has` guard makes a repeat (a second tab, a retry) a no-op.
+app.post('/guide/seen', async (req, res, next) => {
+  try {
+    const user = await requireCurrentUser(req);
+    const { key } = markGuideSeenBodySchema.parse(req.body);
+    await prisma.user.updateMany({
+      where: { id: user.id, NOT: { guideSeen: { has: key } } },
+      data: { guideSeen: { push: key } },
+    });
+    res.json(authUserSchema.parse(serializeUser(await loadUserWithSubscription(user.id))));
+  } catch (e) {
+    next(e);
+  }
+});
+
 app.post('/report14-opened', async (req, res, next) => {
   try {
     const user = await requireCurrentUser(req);

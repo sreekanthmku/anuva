@@ -10,6 +10,7 @@ import { TimeSlotSection } from './booking/components/TimeSlotSection';
 import { useConsultationBooking } from './booking/hooks/useConsultationBooking';
 import { ShareNotesSheet } from './notes/ShareNotesSheet';
 import { useAuth } from '../auth/auth-context';
+import { FirstVisitTip } from '../guide/FirstVisitTip';
 
 export default function ConsultationBookingRoute() {
   const { t } = useTranslation();
@@ -56,6 +57,8 @@ export default function ConsultationBookingRoute() {
   return (
     <main className="h-[100dvh] min-h-mobile overflow-x-hidden overflow-y-auto bg-surface pb-28 text-on-surface">
       <BookingFormHeader />
+
+      <FirstVisitTip tip="tip-booking" />
 
       <SpecialistPicker
         specialists={locked ? lockedSpecialists : booking.specialists}

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { useAuth } from '../auth/auth-context';
 import { BottomNav } from './components/BottomNav';
+import { FirstVisitTip } from '../guide/FirstVisitTip';
 
 type PathId = 'diet' | 'psych' | 'gynec' | 'combined';
 
@@ -79,6 +80,8 @@ export default function CareDirectionRoute() {
           {t('care.subtitle')}
         </p>
       </header>
+
+      <FirstVisitTip tip="tip-care" />
 
       <section className="px-3 pt-2">
         <article

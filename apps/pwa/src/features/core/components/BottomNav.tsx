@@ -86,7 +86,7 @@ export function BottomNav() {
         <ul className="flex gap-0.5">
           {navItems.map((item) =>
             item.isMore ? (
-              <li key="more" className="flex-1">
+              <li key="more" className="flex-1" data-tour="nav-more">
                 <button
                   type="button"
                   onClick={() => setMoreOpen(true)}
@@ -114,7 +114,11 @@ export function BottomNav() {
                 </button>
               </li>
             ) : (
-              <li key={item.to} className="flex-1">
+              <li
+                key={item.to}
+                className="flex-1"
+                data-tour={item.to === '/chat' ? 'nav-anu' : undefined}
+              >
                 <NavLink to={item.to} className="flex flex-col items-center gap-1 px-0.5 py-1">
                   {({ isActive }) => (
                     <>

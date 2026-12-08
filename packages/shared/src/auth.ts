@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { firstStepsSchema } from './guide.js';
 
 export const authPurposeSchema = z.enum(['login', 'signup']);
 
@@ -136,6 +137,13 @@ export const authUserSchema = z.object({
    * field existed.
    */
   detailedAssessmentAnswered: z.number().int().min(0).default(0),
+  /**
+   * Guide keys she has seen or dismissed (see guide.ts). Optional, not defaulted to empty: an app
+   * newer than its API must read "unknown" as "seen", or every existing user would get the tour.
+   */
+  guideSeen: z.array(z.string()).optional(),
+  /** Facts for the first-steps checklist on Home. Defaulted for a user cached before it. */
+  firstSteps: firstStepsSchema.default({ checkedIn: false, chattedWithAnu: false }),
   subscriptionPlan: subscriptionPlanSchema.nullable(),
   subscriptionStatus: subscriptionStatusSchema.nullable(),
   subscriptionStartedAt: z.string().datetime().nullable(),

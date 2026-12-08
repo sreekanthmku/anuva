@@ -5,6 +5,7 @@ import { BottomNav } from './components/BottomNav';
 import { useLibraryFeed } from './library/useLibrary';
 import { libraryImage } from './library/image';
 import { FRAUNCES, MULISH, TONE_COLOR } from './library/tone';
+import { FirstVisitTip } from '../guide/FirstVisitTip';
 
 function Eyebrow({ children, mint = false }: { children: string; mint?: boolean }) {
   return (
@@ -194,6 +195,8 @@ export default function LibraryRoute() {
           {t('library.subtitle')}
         </p>
       </header>
+
+      <FirstVisitTip tip="tip-library" />
 
       {/* How many articles a search or category leaves, said as it changes. */}
       <p role="status" className="sr-only">

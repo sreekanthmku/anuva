@@ -37,6 +37,10 @@ import { NoteForDoctorBar } from './notes/NoteForDoctorBar';
 import { PeriodFlowSheet } from './components/PeriodFlowSheet';
 import { Report14ReadySheet } from './components/Report14ReadySheet';
 import { DetailedAssessmentCard } from './components/DetailedAssessmentCard';
+import { FirstStepsCard } from '../guide/FirstStepsCard';
+import { HomeTour } from '../guide/HomeTour';
+import { useGuide } from '../guide/useGuide';
+import { canPromptForNotifications } from '../../lib/notifications/notificationPrompt';
 import {
   dismissReport14Guide,
   isReport14GuideDismissed,
@@ -103,6 +107,8 @@ function getGreetingSlot(date = new Date()): 'morning' | 'afternoon' | 'evening'
 }
 
 const SERIF = '"Fraunces", serif';
+/// Lets Home's cards render before the tour measures them.
+const TOUR_DELAY_MS = 900;
 
 export default function AnuDashboardRoute() {
   const { t } = useTranslation();
@@ -323,6 +329,34 @@ export default function AnuDashboardRoute() {
     }
   };
 
+  // ── The Home tour: once, on her first visit, or again from Profile (`?tour=1`). ──
+  const guide = useGuide();
+  const tourRequested = searchParams.get('tour') === '1';
+  const tourDue = !!user?.onboardingCompleted && !guide.seen('home-tour');
+  const [tourOpen, setTourOpen] = useState(false);
+  // Whatever she came to Home for comes first: a reminder's dose, a nudge, the cycle sheet, the
+  // family popup. The tour waits for an open with nothing else on.
+  const tourBlocked = missedFamily.shown || !!doseId || !!nudgeSlot || cycleOpen;
+  useEffect(() => {
+    if (tourOpen || tourBlocked || !(tourDue || tourRequested)) return;
+    const id = window.setTimeout(() => setTourOpen(true), TOUR_DELAY_MS);
+    return () => window.clearTimeout(id);
+  }, [tourOpen, tourBlocked, tourDue, tourRequested]);
+  // While it is due or running, the permission popup and the report sheet wait their turn.
+  const tourHolds = tourOpen || ((tourDue || tourRequested) && !tourBlocked);
+
+  const closeTour = ({ declinedReminders }: { completed: boolean; declinedReminders: boolean }) => {
+    setTourOpen(false);
+    guide.markSeen('home-tour');
+    // "Not now" at the tour's last stop is her answer; the permission popup must not ask again.
+    if (declinedReminders) notificationPrompt.dismiss();
+    if (searchParams.has('tour')) {
+      const next = new URLSearchParams(searchParams);
+      next.delete('tour');
+      setSearchParams(next, { replace: true });
+    }
+  };
+
   const closeNudgeDialog = () => {
     setNudgeSlot(null);
     if (searchParams.has('nudge')) {
@@ -345,13 +379,13 @@ export default function AnuDashboardRoute() {
       />
       {/* One popup per app open: when the "you missed" one has shown, the regular one waits. */}
       <NotificationPermissionDialog
-        open={notificationPrompt.open && !missedFamily.shown}
+        open={notificationPrompt.open && !missedFamily.shown && !tourHolds}
         isRegistering={notificationPrompt.isRegistering}
         onAccept={notificationPrompt.accept}
         onDismiss={notificationPrompt.dismiss}
       />
       <Report14ReadySheet
-        open={showReport14Guide}
+        open={showReport14Guide && !tourHolds}
         onOpenReport={() => navigate('/assessment-report')}
         onClose={closeReport14Guide}
       />
@@ -445,7 +479,7 @@ export default function AnuDashboardRoute() {
           After calibration this is the *same* card the summary page opens
           with — same component, same daily window — so the number she sees on
           home and the number she sees on the summary cannot disagree. */}
-      <section className="px-3">
+      <section className="px-3" data-tour="score">
         <MedicationDueCard refreshKey={doseRefresh} onOpen={setDoseId} />
         {isCalibrating ? (
           <article className="flex items-center gap-4 rounded-[20px] bg-primary-container px-4 py-4">
@@ -554,7 +588,7 @@ export default function AnuDashboardRoute() {
 
       {/* Second on Home, straight after her score: until it is done, nothing she can do here matters more. */}
       {!detailedCompleted && (
-        <section className="px-3 pt-3">
+        <section className="px-3 pt-3" data-tour="detailed">
           <DetailedAssessmentCard
             status={detailedStatus === 'in_progress' ? 'in_progress' : 'not_started'}
             answered={user?.detailedAssessmentAnswered ?? 0}
@@ -562,6 +596,10 @@ export default function AnuDashboardRoute() {
           />
         </section>
       )}
+
+      <section className="px-3 pt-3 empty:hidden">
+        <FirstStepsCard onEnableReminders={notificationPrompt.accept} />
+      </section>
 
       {anuCard.card && (
         <section className="px-3 pt-3">
@@ -636,7 +674,7 @@ export default function AnuDashboardRoute() {
         </section>
       )}
 
-      <section className="px-3 pt-3">
+      <section className="px-3 pt-3" data-tour="quicklog">
         <div className="mb-3 flex items-end justify-between">
           <Eyebrow>{t('home.quickLog')}</Eyebrow>
           <span
@@ -927,6 +965,15 @@ export default function AnuDashboardRoute() {
           </div>
         </div>
       )}
+
+      <HomeTour
+        open={tourOpen}
+        calibrating={isCalibrating}
+        firstName={firstName}
+        canAskReminders={canPromptForNotifications()}
+        onEnableReminders={notificationPrompt.accept}
+        onClose={closeTour}
+      />
 
       <BottomNav />
     </main>

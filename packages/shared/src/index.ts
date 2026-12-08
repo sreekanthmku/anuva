@@ -876,3 +876,13 @@ export {
 } from './appUpdate.js';
 
 export { grievanceOfficerSchema, type GrievanceOfficer } from './legal.js';
+
+export {
+  guideKeys,
+  guideKeySchema,
+  markGuideSeenBodySchema,
+  firstStepsSchema,
+  type GuideKey,
+  type MarkGuideSeenBody,
+  type FirstSteps,
+} from './guide.js';

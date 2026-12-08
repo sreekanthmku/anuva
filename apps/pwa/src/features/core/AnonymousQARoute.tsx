@@ -10,6 +10,7 @@ import {
 import { BottomNav } from './components/BottomNav';
 import { useAnonymousQa } from './qa/useAnonymousQa';
 import { relativeTime } from '../../shared/lib/relativeTime';
+import { FirstVisitTip } from '../guide/FirstVisitTip';
 
 const MIN_QUESTION_LENGTH = 10;
 const MAX_QUESTION_LENGTH = 1200;
@@ -163,6 +164,8 @@ export default function AnonymousQARoute() {
           />
         </h1>
       </header>
+
+      <FirstVisitTip tip="tip-qa" />
 
       <section className="px-3">
         <div

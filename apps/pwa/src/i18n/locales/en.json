@@ -836,6 +836,10 @@
       "help": {
         "label": "Help & support",
         "hint": "Ask us anything · we reply in the app"
+      },
+      "tour": {
+        "label": "Take the tour again",
+        "hint": "A quick look around Home with ANU"
       }
     }
   },
@@ -2399,5 +2403,95 @@
     "grievanceOfficerWithRole": "Grievance Officer: {{name}}, {{designation}}",
     "grievancePhone": "Phone: {{phone}}",
     "grievanceHours": "Hours: {{hours}}"
+  },
+  "guide": {
+    "tour": {
+      "anuSays": "ANU",
+      "skip": "Skip",
+      "back": "Back",
+      "next": "Next",
+      "showMe": "Show me",
+      "letsGo": "Let’s go",
+      "notNow": "Not now",
+      "turnOnReminders": "Turn on reminders",
+      "progress": "Step {{current}} of {{total}}",
+      "welcome": {
+        "title": "Hi {{name}}, I’m ANU",
+        "body": "I’ll be with you through every stage of this. Let me show you around — it takes less than a minute."
+      },
+      "calibrating": {
+        "title": "Your first two weeks",
+        "body": "I’m learning your patterns. Check in each day, and your wellness score will appear here."
+      },
+      "score": {
+        "title": "Your day at a glance",
+        "body": "This is your wellness score for today, built from your check-ins."
+      },
+      "detailed": {
+        "title": "Your most important next step",
+        "body": "The detailed assessment takes about 8 minutes and shapes your care plan. Your answers save as you go."
+      },
+      "quicklog": {
+        "title": "Log in a tap",
+        "body": "Tap any of these to note how today feels. A minute a day is all it takes."
+      },
+      "anu": {
+        "title": "Talk to me any time",
+        "body": "Hot flashes, sleep, food, mood — ask me anything, day or night. Nothing is too small."
+      },
+      "more": {
+        "title": "There’s more in here",
+        "body": "Your care path, the library, booking a specialist and asking questions anonymously all live under More."
+      },
+      "finish": {
+        "title": "Shall I remind you?",
+        "body": "A gentle nudge when it’s time to check in. You can change this any time in Profile."
+      }
+    },
+    "firstSteps": {
+      "eyebrow": "Getting started",
+      "title": "Your first steps",
+      "hide": "Hide",
+      "progress": "{{done}} of {{total}}",
+      "doneA11y": "done",
+      "items": {
+        "quick": "Take the quick assessment",
+        "detailed": "Complete your detailed assessment",
+        "checkIn": "Do your first daily check-in",
+        "reminders": "Turn on reminders",
+        "anu": "Say hi to ANU"
+      }
+    },
+    "tips": {
+      "gotIt": "Got it",
+      "chat": {
+        "title": "I’m here, day or night",
+        "body": "Ask about symptoms, sleep, food or mood — in your own words. Nothing is too small to ask."
+      },
+      "track": {
+        "title": "A minute a day",
+        "body": "Tap how each part of your day felt. Missed a day? You can still fill in yesterday."
+      },
+      "report": {
+        "title": "Your patterns, over time",
+        "body": "Check in on 4 days in a week and your weekly report appears here. You can download it as a PDF for your doctor."
+      },
+      "care": {
+        "title": "Your care path",
+        "body": "After your first week of check-ins, this is where we suggest the care that suits you best."
+      },
+      "library": {
+        "title": "Read at your own pace",
+        "body": "Short, expert-written articles on what your body is going through. Search for any symptom."
+      },
+      "qa": {
+        "title": "No name. No number.",
+        "body": "Specialists see only your question — never who asked. Most are answered within a day."
+      },
+      "booking": {
+        "title": "Talk to a specialist",
+        "body": "Pick a 30-minute slot that suits you. You can reschedule any time."
+      }
+    }
   }
 }
