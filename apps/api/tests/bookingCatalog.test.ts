@@ -5,7 +5,12 @@ describe('BOOKABLE_DOCTOR_KEYS', () => {
   it('contains the expected bookable doctor keys', () => {
     expect(BOOKABLE_DOCTOR_KEYS).toBeInstanceOf(Set);
     expect(BOOKABLE_DOCTOR_KEYS.has('kekin-gala')).toBe(true);
-    expect(BOOKABLE_DOCTOR_KEYS.size).toBe(1);
+    expect(BOOKABLE_DOCTOR_KEYS.has('mitalee-doshi')).toBe(true);
+    expect(BOOKABLE_DOCTOR_KEYS.has('gayatri-ayyer')).toBe(true);
+    expect(BOOKABLE_DOCTOR_KEYS.has('priyanka-mahadik')).toBe(true);
+    expect(BOOKABLE_DOCTOR_KEYS.has('shraddha-tiwari')).toBe(true);
+    expect(BOOKABLE_DOCTOR_KEYS.has('freni-shah')).toBe(true);
+    expect(BOOKABLE_DOCTOR_KEYS.size).toBe(6);
   });
 
   it('does not include a specialist who has left', () => {

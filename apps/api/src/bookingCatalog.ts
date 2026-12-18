@@ -16,7 +16,14 @@ type SeedSpecialist = {
   bookable: boolean;
 };
 
-export const BOOKABLE_DOCTOR_KEYS = new Set(['kekin-gala']);
+export const BOOKABLE_DOCTOR_KEYS = new Set([
+  'kekin-gala',
+  'shraddha-tiwari',
+  'freni-shah',
+  'mitalee-doshi',
+  'gayatri-ayyer',
+  'priyanka-mahadik',
+]);
 
 /**
  * Specialists who have left. The catalog below is re-seeded on every start and always sets
@@ -34,6 +41,12 @@ export const RETIRED_SPECIALIST_KEYS = ['rizwana-sayed', 'jigna-shah'] as const;
 export const SPECIALIST_LENSES: Record<string, readonly DetailedPractitioner[]> = {
   'kekin-gala': ['gynaecologist'],
   'jai-bapat': ['psychologist'],
+  'mitalee-doshi': ['dietician'],
+  'gayatri-ayyer': ['psychologist'],
+  'shraddha-tiwari': ['gynaecologist'],
+  'freni-shah': ['gynaecologist'],
+  // No assessment section is routed to a physiotherapist, so she reads none of it.
+  'priyanka-mahadik': [],
 };
 
 export function lensesForSpecialist(key: string | null): readonly DetailedPractitioner[] {
@@ -58,6 +71,75 @@ const seedSpecialists: SeedSpecialist[] = [
     bookable: true,
   },
   {
+    key: 'shraddha-tiwari',
+    name: 'Dr. Shraddha Ganatra Tiwari',
+    subtitle: 'Consultant Obstetrician & Gynaecologist · High-Risk Obstetrics · Infertility Management',
+    tag: 'Gynecologist',
+    role: 'Consultant Obstetrician & Gynaecologist',
+    specialization:
+      'Specialises in High-Risk Obstetrics and Infertility Management. Passionate about providing compassionate, evidence-based care and empowering women to make informed decisions about their reproductive and overall health.',
+    summary:
+      'Runs the YouTube channel “Dr. Shraddha Ganatra,” providing free health education and awareness on women’s health, pregnancy, fertility, menstrual health and wellness. A strong advocate of women’s empowerment, she believes that access to accurate health information is every woman’s right.',
+    experience: 'Over 16 years of clinical experience',
+    imageUrl: '/shraddha-tiwari.jpeg',
+    qualifications: [],
+    // Bookable through BOOKABLE_DOCTOR_KEYS once verified; she opens her own slots in the portal,
+    // so the seed does not invent a schedule for her.
+    bookable: false,
+  },
+  {
+    key: 'freni-shah',
+    name: 'Dr. Freni Shah',
+    subtitle:
+      'Consultant Obstetrician & Gynaecologist · High-Risk Obstetrics · Infertility Management · Laparoscopic Surgery',
+    tag: 'Gynecologist',
+    role: 'Consultant Obstetrician & Gynaecologist',
+    specialization:
+      'Key areas of professional interest include high-risk obstetrics, infertility management, laparoscopic gynaecological surgery and comprehensive women’s healthcare, spanning every stage of a woman’s life – from adolescence and reproductive years to pregnancy, perimenopause and menopause.',
+    summary:
+      'Believes in providing individualised, evidence-based care, with an emphasis on early diagnosis, preventive healthcare, patient education and shared decision-making. Her approach goes beyond treating medical conditions; it focuses on nurturing long-term health, wellness and quality of life. Her guiding philosophy: “Care for her with priority.”',
+    experience: 'Over 10 years of clinical experience',
+    imageUrl: '/freni-shah.jpeg',
+    qualifications: ['MBBS', 'DNB (Obstetrics & Gynaecology)', 'MNAMS'],
+    // Bookable through BOOKABLE_DOCTOR_KEYS once verified; she opens her own slots in the portal,
+    // so the seed does not invent a schedule for her.
+    bookable: false,
+  },
+  {
+    key: 'mitalee-doshi',
+    name: 'Mitalee Doshi',
+    subtitle: 'Consulting Nutritionist · Hormone Nutrition Specialist · Menopause Expert',
+    tag: 'Nutritionist',
+    role: 'Consulting Nutritionist | Hormone Nutrition Specialist | Menopause Expert',
+    specialization:
+      'Hormone Nutrition Specialist and Menopause Expert from the Institute of Integrative Nutrition, USA. Her areas of expertise include Fat Loss, Gut Reset, Anti-Inflammatory Nutrition, Hormone Harmony and Bone Health.',
+    summary:
+      'Believes in addressing the root causes rather than just managing symptoms or offering quick fixes. Her approach focuses on personalised nutrition and flexible, sustainable diets without restrictive eating. She empowers you to restore balance, reclaim your energy, mood and build lasting health and vitality.',
+    experience: '17+ years of experience',
+    imageUrl: '/mitalee-doshi.jpeg',
+    qualifications: ['Hormone Nutrition Specialist (IIN, USA)', 'Menopause Expert (IIN, USA)'],
+    // Bookable through BOOKABLE_DOCTOR_KEYS once verified; she opens her own slots in the portal,
+    // so the seed does not invent a schedule for her.
+    bookable: false,
+  },
+  {
+    key: 'gayatri-ayyer',
+    name: 'Gayatri Ayyer',
+    subtitle: 'Counseling Psychologist · 20y',
+    tag: 'Therapy',
+    role: 'Counseling Psychologist',
+    specialization:
+      'Trained in RECBT, Narrative Therapy, Play Therapy, Animal-Assisted Therapy and Supervision.',
+    summary:
+      'Has 20 years of experience using Client Centered therapy to treat people holistically and empower them.',
+    experience: '20 years',
+    imageUrl: '/gayatri-ayyer.jpeg',
+    qualifications: ['PG Dip in School Counselling', 'Education Specialist in School Counselling'],
+    // Bookable through BOOKABLE_DOCTOR_KEYS once verified; she opens her own slots in the portal,
+    // so the seed does not invent a schedule for her.
+    bookable: false,
+  },
+  {
     key: 'jai-bapat',
     name: 'Jai Bapat',
     subtitle: 'Counseling Psychologist · 13y',
@@ -74,10 +156,22 @@ const seedSpecialists: SeedSpecialist[] = [
   {
     key: 'priyanka-mahadik',
     name: 'Priyanka Mahadik',
-    subtitle: 'Physiotherapist',
+    subtitle: 'Musculoskeletal Physiotherapist · Sports Rehabilitation · Strength and Conditioning Specialist',
     tag: 'Physiotherapy',
-    role: 'Physiotherapist',
-    qualifications: [],
+    role: 'Musculoskeletal Physiotherapist | Strength and Conditioning Specialist',
+    specialization:
+      'Specialised in Sports and Musculoskeletal Rehabilitation. Certified in Schroth-Based Physiotherapeutic Scoliosis-Specific Exercises.',
+    summary:
+      'Holds a Master’s in Musculoskeletal Physiotherapy and is a Certified Strength and Conditioning Specialist (ACE-approved), with 12+ years of clinical experience.',
+    experience: '12+ years of clinical experience',
+    imageUrl: '/priyanka-mahadik.jpeg',
+    qualifications: [
+      'Master’s in Musculoskeletal Physiotherapy',
+      'Certified Strength and Conditioning Specialist (ACE)',
+      'Schroth-Based Scoliosis-Specific Exercises (Certified)',
+    ],
+    // Bookable through BOOKABLE_DOCTOR_KEYS once verified; she opens her own slots in the portal,
+    // so the seed does not invent a schedule for her.
     bookable: false,
   },
   {

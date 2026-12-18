@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 type BookingCatalogModule = typeof import('../src/bookingCatalog.js');
 
 const BOOKABLE_KEYS = ['kekin-gala'] as const;
-const ALL_KEYS = ['kekin-gala', 'jai-bapat', 'priyanka-mahadik', 'pooja-savla'] as const;
+const ALL_KEYS = ['kekin-gala', 'shraddha-tiwari', 'freni-shah', 'mitalee-doshi', 'gayatri-ayyer', 'jai-bapat', 'priyanka-mahadik', 'pooja-savla'] as const;
 
 function makeMockPrisma() {
   let idSeq = 0;
@@ -60,12 +60,20 @@ describe('ensureBookingCatalog', () => {
     expect(mock._spies.deleteMany).toHaveBeenCalledTimes(ALL_KEYS.length);
 
     // Only specialists with non-empty qualification lists get createMany.
-    expect(mock._spies.createManyQual).toHaveBeenCalledTimes(2);
+    expect(mock._spies.createManyQual).toHaveBeenCalledTimes(6);
 
     const qualPayloads = mock._spies.createManyQual.mock.calls.map(
       (call) => (call[0] as { data: { label: string }[] }).data.map((row) => row.label),
     );
     expect(qualPayloads).toContainEqual(['M.D.', 'F.C.P.S.', 'D.F.P.', 'D.G.O.', 'M.B.B.S.']);
+    expect(qualPayloads).toContainEqual(['Hormone Nutrition Specialist (IIN, USA)', 'Menopause Expert (IIN, USA)']);
+    expect(qualPayloads).toContainEqual(['MBBS', 'DNB (Obstetrics & Gynaecology)', 'MNAMS']);
+    expect(qualPayloads).toContainEqual(['PG Dip in School Counselling', 'Education Specialist in School Counselling']);
+    expect(qualPayloads).toContainEqual([
+      'Master’s in Musculoskeletal Physiotherapy',
+      'Certified Strength and Conditioning Specialist (ACE)',
+      'Schroth-Based Scoliosis-Specific Exercises (Certified)',
+    ]);
 
     // Bookable doctors get slot rows; non-bookable are skipped.
     expect(mock._spies.createManySlots).toHaveBeenCalledTimes(1);
@@ -81,7 +89,8 @@ describe('ensureBookingCatalog', () => {
       const matching = [...slotSpecialistIds].some((id) => id.includes(key));
       expect(matching).toBe(true);
     }
-    for (const key of ['jai-bapat', 'priyanka-mahadik', 'pooja-savla'] as const) {
+    // shraddha-tiwari, freni-shah, mitalee-doshi, gayatri-ayyer and priyanka-mahadik are bookable but open their own slots in the portal, so the seed makes none.
+    for (const key of ['shraddha-tiwari', 'freni-shah', 'mitalee-doshi', 'gayatri-ayyer', 'jai-bapat', 'priyanka-mahadik', 'pooja-savla'] as const) {
       const matching = [...slotSpecialistIds].some((id) => id.includes(key));
       expect(matching).toBe(false);
     }
